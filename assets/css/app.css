@@ -1,0 +1,355 @@
+:root {
+  --maroon: #800000;
+  --maroon-hover: #6d0000;
+  --sidebar-w: 300px; /* ancho del sidebar fijo en desktop */
+  --header-h: 56px; /* alto del header sticky */
+  --footer-h: 44px; /* alto del footer fijo */
+}
+
+/* ---------- Layout base ---------- */
+body {
+  background: #fff;
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* espacio para que el footer fijo no tape el contenido */
+  padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
+}
+
+header {
+  background: #fff;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.brand-logo {
+  height: 100px; /* antes probablemente ~32–40px */
+  width: auto;
+  display: block; /* evita saltitos verticales */
+}
+
+/* ---------- Botones del menú principal ---------- */
+.menu-btn {
+  display: block;
+  padding: 1.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--maroon);
+  border: 2px solid var(--maroon);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  transition: 0.2s ease-in-out;
+  text-decoration: none;
+}
+.menu-btn:hover,
+.menu-btn:focus {
+  background: var(--maroon);
+  color: #fff;
+  border-color: var(--maroon);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.menu-btn:active {
+  transform: translateY(0);
+  background: var(--maroon-hover);
+  border-color: var(--maroon-hover);
+}
+.menu-btn:focus-visible {
+  outline: 3px solid rgba(128, 0, 0, 0.35);
+  outline-offset: 3px;
+}
+@media (max-width: 768px) {
+  .menu-btn {
+    font-size: 0.95rem;
+    padding: 1rem;
+  }
+}
+
+.back-btn {
+  white-space: nowrap;
+}
+
+.card-soft {
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Sidebar (estilos visuales base) ---------- */
+.sidebar {
+  background: #fff;
+  border-right: 1px solid #e9ecef;
+  /* altura/scroll se controlan en #sidebar.offcanvas más abajo */
+}
+.sidebar-nav .sidebar-link {
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  border-left: 4px solid transparent;
+  color: var(--maroon);
+}
+.sidebar-nav .sidebar-link:hover,
+.sidebar-nav .sidebar-link:focus {
+  background: rgba(128, 0, 0, 0.07);
+  color: var(--maroon);
+}
+.sidebar-nav .sidebar-link.active {
+  background: rgba(128, 0, 0, 0.12);
+  color: var(--maroon);
+  border-left-color: #520000;
+}
+.sidebar-link .bi {
+  vertical-align: -0.15em;
+}
+
+/* ---------- Footer fijo en rojo ---------- */
+footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--footer-h);
+  background: var(--maroon);
+  color: #fff;
+  z-index: 1000; /* por debajo de overlays de Bootstrap */
+  display: flex;
+  align-items: center;
+}
+footer .container,
+footer .container-fluid {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* ---------- Formularios, tablas, charts ---------- */
+.form-label {
+  font-weight: 600;
+  color: #5b5b5b;
+}
+.alertify-notifier {
+  z-index: 2000 !important;
+}
+
+.chart-resp {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 40vh, 420px);
+}
+.chart-resp > canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+@media (max-width: 991.98px) {
+  .chart-scroll {
+    overflow-x: auto;
+  }
+  .chart-scroll > canvas {
+    min-width: 1200px;
+  }
+}
+
+/* =========================================================
+   Desktop (≥992px): Sidebar fijo izq + Contenido a la dcha,
+   ambos entre header y footer, con scrolls independientes
+   ========================================================= */
+@media (min-width: 992px) {
+  /* Sidebar fijo (no se mueve con el scroll del contenido) */
+  #sidebar.offcanvas {
+    position: fixed;
+    top: var(--header-h); /* debajo del header */
+    bottom: var(--footer-h); /* por encima del footer */
+    left: 0;
+    width: var(--sidebar-w);
+    transform: none !important;
+    visibility: visible !important;
+    inset: auto;
+    background: #fff;
+    border-right: 1px solid #e9ecef;
+    overflow: hidden; /* el scroll va dentro del body */
+    box-shadow: none;
+  }
+
+  /* Scroll propio del panel lateral */
+  #sidebar .offcanvas-body {
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* El <nav> wrapper ya no pinta layout; evitamos dobles paddings */
+  nav.col-lg-3.col-xl-2 {
+    padding: 0 !important;
+  }
+
+  /* Contenido a la derecha, ocupando la altura libre entre header y footer */
+  main#main-content {
+    margin-left: var(--sidebar-w);
+    min-height: calc(100vh - var(--header-h) - var(--footer-h));
+    overflow: auto; /* scroll solo del contenido */
+  }
+
+  /* La fila contenedora también ocupa la altura libre (opcional) */
+  .container-fluid > .row {
+    min-height: calc(100vh - var(--header-h) - var(--footer-h));
+  }
+}
+
+/* ---------- Móvil/Tablet: offcanvas normal ---------- */
+@media (max-width: 991.98px) {
+  main#main-content {
+    margin-left: 0;
+  }
+  /* reforzamos el scroll interno del panel cuando está en modo offcanvas */
+  #sidebar .offcanvas-body {
+    overflow-y: auto;
+  }
+}
+
+/* ===== Encabezado fijo dentro del sidebar (si lo usas) ===== */
+.sidebar-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid #e9ecef;
+}
+.sidebar-head-logo {
+  height: 28px;
+  width: auto;
+}
+.sidebar-head-title {
+  font-weight: 800;
+  color: var(--maroon);
+  letter-spacing: 0.2px;
+}
+
+/* ===== Bloques de navegación (grupos colapsables, si los usas) ===== */
+.sidebar-navblocks {
+  display: block;
+  padding: 0.5rem 0 1rem;
+}
+
+.sidebar-group {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #333;
+  font-weight: 800;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  text-align: left;
+}
+.sidebar-group .bi {
+  color: var(--maroon);
+  font-size: 1.1rem;
+}
+.sidebar-group:hover {
+  background: rgba(128, 0, 0, 0.06);
+}
+.sidebar-group .caret {
+  margin-left: auto;
+  transition: transform 0.18s ease;
+  color: #888;
+  font-size: 0.85rem;
+}
+.sidebar-group[aria-expanded="true"] .caret {
+  transform: rotate(180deg);
+}
+
+/* Links dentro de grupos */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.25rem 0.6rem 2.65rem; /* sangría para jerarquía */
+  color: var(--maroon);
+  text-decoration: none;
+  font-weight: 700;
+  border-left: 3px solid transparent;
+}
+.sidebar-link .bi {
+  font-size: 1rem;
+}
+.sidebar-link:hover,
+.sidebar-link:focus {
+  background: rgba(128, 0, 0, 0.06);
+  color: var(--maroon);
+  text-decoration: none;
+}
+.sidebar-link.active {
+  background: rgba(128, 0, 0, 0.12);
+  color: var(--maroon);
+  border-left-color: #520000;
+}
+
+/* Ajuste de padding en móvil para los links */
+@media (max-width: 991.98px) {
+  .sidebar-link {
+    padding-left: 2.25rem;
+  }
+}
+
+/* Evitar scroll horizontal global */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* En desktop, el <nav> no debe ocupar ancho (el sidebar ya es fixed)
+   y el main usa exactamente el espacio restante */
+@media (min-width: 992px) {
+  nav.col-lg-3.col-xl-2 {
+    width: 0 !important;
+    flex: 0 0 0 !important;
+    padding: 0 !important;
+  }
+  main#main-content {
+    width: calc(100% - var(--sidebar-w));
+    max-width: calc(100% - var(--sidebar-w));
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+  .brand-logo {
+    height: 70px;
+  }
+}
+
+/* ===== Solo el contenido y el sidebar scrollean (no el body) ===== */
+@media (min-width: 992px) {
+  /* Bloquea el scroll global de la página en desktop */
+  html,
+  body {
+    height: 100%;
+    overflow: hidden; /* <-- evita que el scroll mueva todo (incl. sidebar) */
+  }
+
+  /* El sidebar ya tiene su propio scroll en #sidebar .offcanvas-body */
+
+  /* El contenido ocupa el alto libre y scrollea de forma independiente */
+  main#main-content {
+    height: calc(100vh - var(--header-h) - var(--footer-h));
+    overflow-y: auto; /* <-- scroll solo aquí */
+    overflow-x: hidden;
+    margin-left: var(--sidebar-w);
+    width: calc(100% - var(--sidebar-w));
+    max-width: calc(100% - var(--sidebar-w));
+    box-sizing: border-box;
+  }
+
+  /* El <nav> contenedor no debe ocupar ancho (sidebar es fixed) */
+  nav.col-lg-3.col-xl-2 {
+    width: 0 !important;
+    flex: 0 0 0 !important;
+    padding: 0 !important;
+  }
+}
